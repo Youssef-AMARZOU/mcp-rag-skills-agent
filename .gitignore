@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Data (user-generated content)
+data/documents/*
+data/chroma_db/*
+data/logs/*
+!data/documents/.gitkeep
+!data/chroma_db/.gitkeep
+!data/logs/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config (keep template, ignore local overrides)
+config/local_*.yaml
+
+# Logs
+*.log
+
+# Ollama models
+models/

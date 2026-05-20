@@ -1,0 +1,103 @@
+skills:
+  python_executor:
+    description: Execute Python code in sandboxed environment
+    parameters:
+      code:
+        type: string
+        description: Python code to execute
+        required: true
+      timeout:
+        type: integer
+        default: 30
+    permissions:
+      - execute
+    sandbox: true
+
+  data_analyzer:
+    description: Analyze tabular data using pandas
+    parameters:
+      file_path:
+        type: string
+        description: Path to CSV or Excel file
+        required: true
+      operations:
+        type: array
+        items: string
+        description: List of operations (describe, head, info, groupby)
+        default: ["describe"]
+    permissions:
+      - read
+    sandbox: true
+
+  report_generator:
+    description: Generate Word/PDF reports from data
+    parameters:
+      title:
+        type: string
+        description: Report title
+        required: true
+      content:
+        type: string
+        description: Report content (markdown)
+        required: true
+      format:
+        type: string
+        enum: [docx, pdf]
+        default: docx
+    permissions:
+      - write
+    sandbox: false
+
+  sql_query:
+    description: Execute SQL queries against databases
+    parameters:
+      connection_string:
+        type: string
+        description: Database connection string
+        required: true
+      query:
+        type: string
+        description: SQL query (SELECT only for safety)
+        required: true
+    permissions:
+      - read
+    sandbox: false
+
+  opcua_connector:
+    description: Read/write OPC UA node values
+    parameters:
+      endpoint:
+        type: string
+        description: OPC UA server endpoint URL
+        required: true
+      node_id:
+        type: string
+        description: Node ID to read/write
+        required: true
+      value:
+        type: string
+        description: Value to write (optional, read-only if omitted)
+    permissions:
+      - network
+    sandbox: false
+
+  visualization:
+    description: Generate charts and plots from data
+    parameters:
+      data:
+        type: object
+        description: Data for visualization
+        required: true
+      chart_type:
+        type: string
+        enum: [line, bar, scatter, pie, histogram, box]
+        default: bar
+      title:
+        type: string
+        default: ""
+      output_path:
+        type: string
+        default: ""
+    permissions:
+      - write
+    sandbox: true
